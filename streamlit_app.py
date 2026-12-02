@@ -23,6 +23,8 @@ ROOT = Path(__file__).resolve().parent
 SITE = ROOT / ".site"
 READY = ('<script>try{window.parent.postMessage({isStreamlitMessage:true,type:"streamlit:componentReady",'
          'apiVersion:1},"*")}catch(e){}</script>')
+# Streamlit draws component frames with scrolling="no", so the page body scrolls instead.
+SCROLL = "<style>html{height:100%;overflow:hidden}body{height:100%;overflow-y:auto}</style>"
 EXTERNAL = re.compile(r'href="(https?://[^"]+)"(?![^>]*target=)')
 
 st.set_page_config(page_title="BEACON: keeping 999 alive in power cuts", page_icon="📡", layout="wide",
@@ -42,6 +44,7 @@ def build_site() -> float:
     fresh = ROOT / ".site-new"
     for page in build(fresh):
         html = EXTERNAL.sub(r'href="\1" target="_blank" rel="noopener"', page.read_text(encoding="utf-8"))
+        html = html.replace("</head>", SCROLL + "</head>")
         page.write_text(html.replace("</body>", READY + "</body>"), encoding="utf-8")
     if SITE.exists():
         shutil.rmtree(SITE)
