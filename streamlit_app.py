@@ -23,7 +23,8 @@ ROOT = Path(__file__).resolve().parent
 SITE = ROOT / ".site"
 READY = ('<script>try{window.parent.postMessage({isStreamlitMessage:true,type:"streamlit:componentReady",'
          'apiVersion:1},"*")}catch(e){}</script>')
-# Streamlit draws component frames with scrolling="no", so the page body scrolls instead.
+# Streamlit draws component frames with scrolling="no", so the page body scrolls instead. The outer
+# document is clipped so that focusing a hidden radio button cannot scroll the whole page out of view.
 SCROLL = ("<style>html{height:100%;overflow:hidden;overflow:clip}body{height:100%;overflow-y:auto}"
           ".segmented{position:relative}</style>")
 EXTERNAL = re.compile(r'href="(https?://[^"]+)"(?![^>]*target=)')
@@ -40,12 +41,14 @@ iframe { display: block; width: 100% !important; height: 100vh !important; borde
 
 
 @st.cache_data(ttl=300, show_spinner="Loading the latest power-cut data...")
-def build_site() -> float:
-    """Export every page, open outside links in a new tab, and swap the new export in."""
+def build_site(scroll: str) -> float:
+    """Export every page, open outside links in a new tab, and swap the new export in.
+
+    The injected style is an argument so that changing it invalidates Streamlit's cache."""
     fresh = ROOT / ".site-new"
     for page in build(fresh):
         html = EXTERNAL.sub(r'href="\1" target="_blank" rel="noopener"', page.read_text(encoding="utf-8"))
-        html = html.replace("</head>", SCROLL + "</head>")
+        html = html.replace("</head>", scroll + "</head>")
         page.write_text(html.replace("</body>", READY + "</body>"), encoding="utf-8")
     if SITE.exists():
         shutil.rmtree(SITE)
@@ -53,6 +56,6 @@ def build_site() -> float:
     return time.time()
 
 
-built_at = build_site()
+built_at = build_site(SCROLL)
 beacon_site = components.declare_component("beacon_site", path=str(SITE))
 beacon_site(built_at=built_at, key="beacon", default=None)
