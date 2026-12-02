@@ -24,7 +24,8 @@ SITE = ROOT / ".site"
 READY = ('<script>try{window.parent.postMessage({isStreamlitMessage:true,type:"streamlit:componentReady",'
          'apiVersion:1},"*")}catch(e){}</script>')
 # Streamlit draws component frames with scrolling="no", so the page body scrolls instead.
-SCROLL = "<style>html{height:100%;overflow:hidden}body{height:100%;overflow-y:auto}</style>"
+SCROLL = ("<style>html{height:100%;overflow:hidden;overflow:clip}body{height:100%;overflow-y:auto}"
+          ".segmented{position:relative}</style>")
 EXTERNAL = re.compile(r'href="(https?://[^"]+)"(?![^>]*target=)')
 
 st.set_page_config(page_title="BEACON: keeping 999 alive in power cuts", page_icon="📡", layout="wide",
