@@ -14,6 +14,11 @@
 </head>
 <body class="page-{{ page_id }}" data-mode="{{ site_mode }}" data-root="{{ url_for('pages.home') }}" data-contact="{{ contact_email }}">
   <a class="skip-link" href="#main">Skip to content</a>
+  <!--notranslate--><div class="langbar"><div class="wrap langbar-inner">
+    <ul class="lang-switch" aria-label="Language">
+          {% for code, lang in languages.items() %}<li><a href="{{ lang_url(code) }}" hreflang="{{ code }}" lang="{{ code }}" title="{{ lang.name }}"{% if code == current_lang %} aria-current="true"{% endif %}>{{ lang.short }}</a></li>{% endfor %}
+        </ul>
+  </div></div><!--/notranslate-->
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="brand" href="{{ url_for('pages.home') }}">

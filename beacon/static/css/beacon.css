@@ -83,7 +83,7 @@ main:focus { outline: none; }
 .brand-name { font-family: var(--font-head); font-weight: 700; font-size: 1.45rem; letter-spacing: 0.04em; }
 .brand-sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
 .site-nav ul { list-style: none; display: flex; gap: var(--space-1); margin: 0; padding: 0; align-items: center; }
-.site-nav a { display: block; padding: 0.55rem 0.7rem; color: var(--ink-2); text-decoration: none; font-weight: 500; border-radius: var(--radius-s); }
+.site-nav a { display: block; white-space: nowrap; padding: 0.55rem 0.7rem; color: var(--ink-2); text-decoration: none; font-weight: 500; border-radius: var(--radius-s); }
 .site-nav a:hover { color: var(--ink); background: var(--tint); }
 .site-nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--amber); border-radius: 0; }
 .site-nav a.nav-cta { background: var(--ink); color: #fff; margin-left: var(--space-2); border-radius: var(--radius-s); padding-inline: 1rem; }
@@ -490,6 +490,38 @@ input:focus, select:focus, textarea:focus { border-color: var(--ink); }
 .table-scroll { overflow-x: auto; }
 .history-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-m); padding: var(--space-5); margin: var(--space-5) 0; }
 .history-card h3 { margin: 0; }
+
+/* Languages: switcher bar, scripts and right-to-left layout */
+.langbar { background: var(--night); color: #C9D3E2; font-size: 0.85rem; }
+.langbar-inner { display: flex; justify-content: flex-end; align-items: center; min-height: 2rem; }
+.lang-switch { list-style: none; display: flex; gap: 2px; margin: 0; padding: 0; }
+.lang-switch a { display: block; padding: 0.15rem 0.6rem; color: #C9D3E2; text-decoration: none; font-weight: 600; border-radius: var(--radius-s); }
+.lang-switch a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+.lang-switch a[aria-current="true"] { color: var(--ink); background: var(--amber); }
+html[lang="zh"] { --font-head: "Barlow Semi Condensed", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --font-ui: "Barlow", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  --font-read: "Source Serif 4", "PingFang SC", "Microsoft YaHei", "Noto Serif SC", "Songti SC", serif; }
+html[lang="ar"] { --font-head: "Barlow Semi Condensed", "Segoe UI", "Noto Sans Arabic", "Geeza Pro", Tahoma, sans-serif;
+  --font-ui: "Barlow", "Segoe UI", "Noto Sans Arabic", "Geeza Pro", Tahoma, sans-serif;
+  --font-read: "Source Serif 4", "Noto Naskh Arabic", "Geeza Pro", "Times New Roman", serif; }
+html[lang="ar"] *, html[lang="ar"] *::before { letter-spacing: 0 !important; }
+html[lang="ar"] body { line-height: 1.7; }
+html[lang="ar"] *, html[lang="zh"] * { font-style: normal !important; }
+[dir="rtl"] .ticks li { padding-left: 0; padding-right: 1.25rem; }
+[dir="rtl"] .ticks li::before { left: auto; right: 0; }
+[dir="rtl"] .matrix th, [dir="rtl"] .matrix td, [dir="rtl"] .plain-table th, [dir="rtl"] .plain-table td,
+[dir="rtl"] .data-table th, [dir="rtl"] .data-table td, [dir="rtl"] .lab-table caption { text-align: right; }
+[dir="rtl"] .site-nav a.nav-cta { margin-left: 0; margin-right: var(--space-2); }
+[dir="rtl"] .cite { margin-left: 0; margin-right: 0.15em; }
+[dir="rtl"] .assumptions { padding-left: 0; padding-right: 1.2rem; }
+[dir="rtl"] .counter { text-align: left; }
+[dir="rtl"] .skip-link { left: auto; right: var(--space-4); }
+[dir="rtl"] .cascade-marker { left: auto; right: 0; }
+[dir="rtl"] .key-dot { margin-right: 0; margin-left: -0.6rem; }
+/* maps, charts, timelines and the Gantt chart are drawn left to right in every language */
+[dir="rtl"] .map-frame, [dir="rtl"] .viz-frame, [dir="rtl"] svg, [dir="rtl"] canvas, [dir="rtl"] input[type="range"] { direction: ltr; }
+
+@media (max-width: 1240px) { .site-nav a { padding-inline: 0.45rem; } .brand-sub { max-width: 14rem; } }
 
 /* Responsive */
 @media (max-width: 1080px) {

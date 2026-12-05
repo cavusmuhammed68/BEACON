@@ -49,9 +49,33 @@ def create_app(config_name: str = "default") -> Flask:
             links.append(f'<a href="{href}" title="{title}">{int(ref_id)}</a>')
         return Markup('<sup class="cite">[' + ", ".join(links) + "]</sup>")
 
+    from flask import g, request
+    from .i18n import LANGUAGES, pick, translate_html
+
+    @app.before_request
+    def choose_language():
+        g.lang = pick(request.args.get("lang") or request.cookies.get("beacon_lang"))
+
+    @app.after_request
+    def apply_language(response):
+        lang = getattr(g, "lang", "en")
+        if "lang" in request.args:
+            response.set_cookie("beacon_lang", lang, max_age=365 * 24 * 3600, samesite="Lax")
+        if lang != "en" and response.mimetype == "text/html" and not response.direct_passthrough:
+            response.set_data(translate_html(response.get_data(as_text=True), lang))
+        return response
+
+    def lang_url(code: str) -> str:
+        if app.config["SITE_MODE"] == "static":      # rewritten by build_static.py
+            return f"/__lang__/{code}{request.path}"
+        return f"{request.path}?lang={code}"
+
     @app.context_processor
     def site_globals() -> dict:
         return {
+            "languages": LANGUAGES,
+            "current_lang": getattr(g, "lang", "en"),
+            "lang_url": lang_url,
             "project": PROJECT,
             "navigation": NAVIGATION,
             "footer_navigation": FOOTER_NAVIGATION,
