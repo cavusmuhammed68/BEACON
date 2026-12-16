@@ -8,3 +8,4 @@ dist/
 data/*.csv
 .site/
 .site-new/
+dist-walkthrough/

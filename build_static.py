@@ -27,6 +27,7 @@ PAGES = [
     ("/team/", "team/index.html"),
     ("/work-with-us/", "work-with-us/index.html"),
     ("/landscape/", "landscape/index.html"),
+    ("/walkthrough/", "walkthrough/index.html"),
     ("/references/", "references/index.html"),
 ]
 ROOT_LINK = re.compile(r'(href|src|action|data-root)="/([^"]*)"')
