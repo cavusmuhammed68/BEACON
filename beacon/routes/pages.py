@@ -9,7 +9,8 @@ from markupsafe import Markup
 from ..content import (BEACON_POINT, CASCADE, COLLABORATION, CONTRIBUTIONS, DATA_STATEMENT, ENGAGEMENT,
                        EVIDENCE, EXPERTISE_MATRIX, INSTITUTIONS, INVESTIGATORS, JOINT_OUTPUTS, LANDSCAPE,
                        LETTER_CHECKLIST, OBJECTIVES, POSITIONING, REFERENCES, RISKS, SECTORS, STATS,
-                       STORY, STRATEGIC_FIT, TRACK_RECORD, VISUALS, WHY_NOW, WORK_PACKAGES)
+                       STORY, STRATEGIC_FIT, TRACK_RECORD, VISUALS, WHY_NOW, WORK_PACKAGES, HYPOTHESES, DATA_TIERS,
+                       RESOURCES, IMPACT_PLAN, RELATIONSHIP)
 from ..content.references import reference_link
 from ..models import gantt_svg, precompute_presets
 from ..models.ear import EaRParams, STRATEGIES
@@ -57,17 +58,34 @@ def landscape():
                            chart=Markup(landscape_svg(LANDSCAPE, BEACON_POINT)))
 
 
+def _preliminary_evidence() -> dict | None:
+    """Customer-weighted outage durations from the DNO archives (or their summary) in data/."""
+    cfg = current_app.config
+    timed = [h for h in analyse_folder(cfg["DATA_DIR"], cfg.get("HISTORIC_CACHE")) if h.get("has_durations")]
+    if not timed:
+        return None
+    total = sum(h["timed_customers"] for h in timed)
+    def share(key):
+        return sum(h["share_over"][key] * h["timed_customers"] for h in timed) / total
+    return {"total": total, "over1": share("1"), "over6": share("6"), "over24": share("24"),
+            "rows": [{"dno": h["dno"], "period": h["period"], "customers": h["timed_customers"],
+                      "over1": h["share_over"]["1"], "over6": h["share_over"]["6"],
+                      "median": h["median_h"], "p90": h["p90_h"]} for h in timed]}
+
+
 @bp.route("/research/")
 def research():
     return render_template("research.html", page_id="research", contributions=CONTRIBUTIONS,
-                           objectives=OBJECTIVES, positioning=POSITIONING, cascade=CASCADE)
+                           objectives=OBJECTIVES, positioning=POSITIONING, cascade=CASCADE,
+                           hypotheses=HYPOTHESES, evidence=_preliminary_evidence(), relationship=RELATIONSHIP)
 
 
 @bp.route("/work-programme/")
 def work_programme():
     svg = Markup(gantt_svg(WORK_PACKAGES, LEADS))
     return render_template("workplan.html", page_id="workplan", work_packages=WORK_PACKAGES,
-                           gantt=svg, risks=RISKS, leads=LEADS, data_statement=DATA_STATEMENT)
+                           gantt=svg, risks=RISKS, leads=LEADS, data_statement=DATA_STATEMENT,
+                           data_tiers=DATA_TIERS, resources=RESOURCES, impact_plan=IMPACT_PLAN)
 
 
 @bp.route("/ear-lab/")
