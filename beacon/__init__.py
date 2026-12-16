@@ -19,7 +19,7 @@ NAVIGATION = [
     ("pages.team", "Team"),
     ("pages.partners", "Work with us"),
 ]
-FOOTER_NAVIGATION = NAVIGATION + [("pages.references", "References")]
+FOOTER_NAVIGATION = NAVIGATION + [("pages.landscape", "Funding landscape"), ("pages.references", "References")]
 
 
 def create_app(config_name: str = "default") -> Flask:

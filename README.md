@@ -23,6 +23,10 @@ What it contains:
   minutes, with a bundled real snapshot when offline), on a zoomable map of England and Wales;
   and, once you add the CSV files to `data/`, real outage durations from the historic archives
   of SP Electricity North West, UK Power Networks and SP Energy Networks.
+* **Funding landscape** (`/landscape/`, linked from the home page and footer): recent UKRI and
+  EPSRC awards around BEACON (CHEDDAR4, HASC, TITAN, JOINER, SAT-Guard, VPP-WARD, NIRD, D-RES)
+  on a positioning chart, with sources, how BEACON connects to each, and the policy and industry
+  context (Ofcom's June 2026 guidance, shared backup, the PSTN switch-off).
 * **Team**: the three investigators, planned roles per work package, joint record.
 * **Work with us**: value by sector, ways to take part, a **letter-of-support builder** that returns
   a Word file, and an expression-of-interest form stored in SQLite.

@@ -6,13 +6,14 @@ import json
 from flask import Blueprint, current_app, render_template
 from markupsafe import Markup
 
-from ..content import (CASCADE, COLLABORATION, CONTRIBUTIONS, DATA_STATEMENT, ENGAGEMENT, EVIDENCE,
-                       EXPERTISE_MATRIX, INSTITUTIONS, INVESTIGATORS, JOINT_OUTPUTS, LETTER_CHECKLIST,
-                       OBJECTIVES, POSITIONING, REFERENCES, RISKS, SECTORS, TRACK_RECORD, VISUALS, WHY_NOW,
-                       WORK_PACKAGES)
+from ..content import (BEACON_POINT, CASCADE, COLLABORATION, CONTRIBUTIONS, DATA_STATEMENT, ENGAGEMENT,
+                       EVIDENCE, EXPERTISE_MATRIX, INSTITUTIONS, INVESTIGATORS, JOINT_OUTPUTS, LANDSCAPE,
+                       LETTER_CHECKLIST, OBJECTIVES, POSITIONING, REFERENCES, RISKS, SECTORS, STATS,
+                       STRATEGIC_FIT, TRACK_RECORD, VISUALS, WHY_NOW, WORK_PACKAGES)
 from ..content.references import reference_link
 from ..models import gantt_svg, precompute_presets
 from ..models.ear import EaRParams, STRATEGIES
+from ..models.landscape import landscape_svg
 from ..services.historic_outages import HISTORIC_SOURCES, analyse_folder
 from ..services.letters import SECTOR_LABELS, template_spec
 from ..services.live_outages import SOURCES as LIVE_SOURCES, get_live
@@ -32,7 +33,15 @@ def _json_script(data) -> Markup:
 def home():
     return render_template("index.html", page_id="home", cascade=CASCADE, evidence=EVIDENCE,
                            why_now=WHY_NOW, contributions=CONTRIBUTIONS, investigators=INVESTIGATORS,
-                           institutions=INSTITUTIONS, joint=JOINT_OUTPUTS[0], sectors=SECTORS, visuals=VISUALS)
+                           institutions=INSTITUTIONS, joint=JOINT_OUTPUTS[0], sectors=SECTORS, visuals=VISUALS,
+                           stats=STATS, team_awards=[p for p in LANDSCAPE if p["team"]],
+                           landscape_chart=Markup(landscape_svg(LANDSCAPE, BEACON_POINT, width=700, height=520)))
+
+
+@bp.route("/landscape/")
+def landscape():
+    return render_template("landscape.html", page_id="landscape", landscape=LANDSCAPE, fit=STRATEGIC_FIT,
+                           chart=Markup(landscape_svg(LANDSCAPE, BEACON_POINT)))
 
 
 @bp.route("/research/")

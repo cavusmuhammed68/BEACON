@@ -11,13 +11,13 @@ class SiteTests(unittest.TestCase):
         self.client = self.app.test_client()
 
     def test_pages_render(self):
-        for url in ("/", "/research/", "/work-programme/", "/ear-lab/", "/visualisations/", "/real-data/", "/team/", "/work-with-us/", "/references/"):
+        for url in ("/", "/research/", "/work-programme/", "/ear-lab/", "/visualisations/", "/real-data/", "/team/", "/work-with-us/", "/landscape/", "/references/"):
             response = self.client.get(url)
             self.assertEqual(response.status_code, 200, url)
             self.assertIn(b"BEACON", response.data)
 
     def test_no_long_dashes_in_pages(self):
-        for url in ("/", "/research/", "/work-programme/", "/visualisations/", "/real-data/", "/team/", "/work-with-us/", "/references/"):
+        for url in ("/", "/research/", "/work-programme/", "/visualisations/", "/real-data/", "/team/", "/work-with-us/", "/landscape/", "/references/"):
             html = self.client.get(url).get_data(as_text=True)
             self.assertNotIn("\u2014", html, url)
             self.assertNotIn("\u2013", html, url)

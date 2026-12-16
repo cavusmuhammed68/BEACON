@@ -4,6 +4,7 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-copy">
+      <p class="eyebrow eyebrow-on-dark">EPSRC research proposal in preparation</p>
       <h1 id="hero-title">When the grid fails, 999 should not.</h1>
       <p class="lead">BEACON gives mobile operators, power distributors and Ofcom the models and tools to keep emergency calls working through long power cuts, and the evidence to put backup power where it saves the most access.</p>
       <div class="hero-actions">
@@ -11,6 +12,9 @@
         <a class="btn btn-on-dark" href="{{ url_for('pages.ear_lab') }}">Open the EaR Lab</a>
       </div>
       <p class="hero-byline">A proposed {{ project.duration_months }}-month research programme from Northumbria University and Durham University.</p>
+      <ul class="hero-facts" aria-label="Programme at a glance">
+        <li><strong>{{ project.duration_months }}</strong> months</li><li><strong>4</strong> work packages</li><li><strong>3</strong> investigators</li><li><strong>2</strong> universities</li>
+      </ul>
     </div>
 
     <figure class="hero-map">
@@ -47,6 +51,14 @@
         <span class="legend-note">Illustrative storm over a synthetic region, not real network data. Zoom in to see each operator's mast and its remaining battery; hover over or tap an area for details. <a href="{{ url_for('pages.real_data') }}">See real power cuts happening now</a>.</span>
       </figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="stat-band" aria-label="Key facts">
+  <div class="wrap stat-grid">
+    {% for s in stats %}
+    <div class="stat"><p class="stat-value">{{ s.value }}</p><p class="stat-label">{{ s.label }}{{ cite(*s.refs) }}</p></div>
+    {% endfor %}
   </div>
 </section>
 
@@ -112,6 +124,26 @@
       <li><a href="{{ url_for('pages.visuals') }}#{{ v.id }}"><span class="wp-tag wp-{{ v.wp|lower }}">{{ v.wp }}</span><span class="visual-link-title">{{ v.title.split(':')[0] }}</span><span class="visual-link-text">{{ v.title.split(':')[1]|trim if ':' in v.title else '' }}</span></a></li>
       {% endfor %}
     </ul>
+  </div>
+</section>
+
+<section class="section section-fit" aria-labelledby="fit-title">
+  <div class="wrap fit-split">
+    <div>
+      <p class="eyebrow">Strategic fit</p>
+      <h2 id="fit-title" class="section-title">Built on the team's current UKRI programmes</h2>
+      <p class="prose-lead">BEACON is not a cold start. Its investigators already lead work in the UK's national telecoms hub programme and in UKRI-funded energy resilience, and BEACON joins these strands around emergency access.</p>
+      <ul class="team-awards">
+        {% for p in team_awards %}
+        <li class="theme-{{ p.theme }}"><span class="award-name">{{ p.name }}</span><span class="award-line">{{ p.funder }}, {{ p.value }}, {{ p.dates }}</span><span class="award-focus">{{ p.focus }}</span></li>
+        {% endfor %}
+      </ul>
+      <p class="section-link"><a href="{{ url_for('pages.landscape') }}">See where BEACON fits among recent UKRI awards</a></p>
+    </div>
+    <figure class="landscape-mini">
+      {{ landscape_chart }}
+      <figcaption>Recent UKRI and EPSRC awards by focus. The highlighted area, telecom resilience in grid outages, is where BEACON works.</figcaption>
+    </figure>
   </div>
 </section>
 
