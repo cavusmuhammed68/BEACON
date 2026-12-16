@@ -1,0 +1,29 @@
+{# Animated walkthrough of the architecture figure. Needs: story, architecture_svg. #}
+<div class="story" id="architecture-story" data-autoplay="true">
+  <div class="story-stage">
+    <!--notranslate-->{{ architecture_svg }}<!--/notranslate-->
+    <div class="story-tip" hidden></div>
+    <button type="button" class="figure-zoom-badge" data-zoom-target="arch-zoom" aria-label="Open the figure full screen"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 17 17M8.5 6v5M6 8.5h5"/></svg>Zoom</button>
+  </div>
+  <div class="story-panel">
+    <div class="story-controls">
+      <button type="button" class="story-btn" data-story="prev" aria-label="Previous step" title="Previous step"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button>
+      <button type="button" class="story-btn story-main" data-story="play" aria-label="Play" title="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5v11l9-5.5z" class="solid"/></svg></button>
+      <button type="button" class="story-btn story-main" data-story="pause" aria-label="Pause" title="Pause" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11M13 4.5v11"/></svg></button>
+      <button type="button" class="story-btn" data-story="next" aria-label="Next step" title="Next step"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button>
+    </div>
+    <ol class="story-steps" aria-live="polite">
+      {% for s in story %}
+      <li class="story-step{% if loop.first %} is-current{% endif %}" data-focus="{{ s.focus|join(' ') }}" data-links="{{ s.links|join(' ') }}">
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="story-dots" role="group" aria-label="Steps">
+      {% for s in story %}<button type="button" data-step="{{ loop.index0 }}" aria-label="{{ s.title }}" title="{{ s.title }}"{% if loop.first %} aria-current="true"{% endif %}></button>{% endfor %}
+    </div>
+    <div class="story-progress" aria-hidden="true"><span></span></div>
+    <p class="story-hint">Click any box in the diagram to jump to the step that explains it.</p>
+  </div>
+</div>
