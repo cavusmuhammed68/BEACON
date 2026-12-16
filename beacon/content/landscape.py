@@ -43,15 +43,15 @@ LANDSCAPE = [
     {
         "key": "satguard", "name": "SAT-Guard", "theme": "energy",
         "funder": "UKRI cross-council responsive mode", "value": "about £1m (MR/Z50578X/1)", "value_m": 1.0,
-        "lead": "Durham University (Prof Hongjian Sun) with Northumbria (Dr Jing Jiang)", "dates": "2025 to 2026",
+        "lead": "Durham University (Prof Hongjian Sun) with Northumbria (Prof Jing Jiang)", "dates": "2025 to 2027",
         "focus": "Satellite-aided digital twins to protect energy services from climate hazards; one of 36 projects funded from 900 applications.",
         "link": "Builds the WP1 outage-risk twin directly on SAT-Guard's hazard-aware grid twins.",
-        "team": True, "ref": 19, "x": 0.28, "y": 0.74,
+        "team": True, "ref": 23, "x": 0.28, "y": 0.74,
     },
     {
         "key": "vppward", "name": "VPP-WARD", "theme": "energy",
         "funder": "EPSRC", "value": "£1.84m (EP/Y005376/1)", "value_m": 1.84,
-        "lead": "Durham University with Northumbria", "dates": "2023 onwards",
+        "lead": "Durham University with Northumbria", "dates": "2023 to 2026",
         "focus": "Physics-informed AI for virtual power plants that keep distributed energy resilient to hazards.",
         "link": "Uses VPP-WARD's energy-side models and DNO relationships in WP1 and WP3.",
         "team": True, "ref": 20, "x": 0.16, "y": 0.58,

@@ -46,6 +46,8 @@ REFERENCES = [
      "url": "https://www.dafni.ac.uk/news-and-events/newsletters/newsletter-december-2024/"},
     {"id": 22, "text": "UKRI, “Future communications research hubs for a connected UK,” March 2025.",
      "url": "https://ukri.org/news/future-communications-research-hubs-for-a-connected-uk"},
+    {"id": 23, "text": "Northumbria University, staff profile of Professor Jing Jiang (VPP-WARD, SAT-Guard and SustainAIRA6G awards).",
+     "url": "https://www.northumbria.ac.uk/about-us/our-staff/j/jing-jiang/"},
 ]
 
 

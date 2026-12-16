@@ -5,7 +5,7 @@ team can update the site without touching templates or code. Every factual
 statement about the UK context carries a reference id from references.py.
 """
 from .project import (PROJECT, CONTRIBUTIONS, OBJECTIVES, CASCADE, WORK_PACKAGES,
-                      RISKS, DATA_STATEMENT, POSITIONING)
+                      RISKS, DATA_STATEMENT, POSITIONING, HYPOTHESES, DATA_TIERS, RESOURCES, IMPACT_PLAN, RELATIONSHIP)
 from .team import (INVESTIGATORS, INSTITUTIONS, TRACK_RECORD, JOINT_OUTPUTS,
                    EXPERTISE_MATRIX, COLLABORATION)
 from .references import REFERENCES, reference_by_id

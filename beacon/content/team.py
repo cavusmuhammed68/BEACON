@@ -26,6 +26,7 @@ INVESTIGATORS = [
         "record": [
             "Northumbria PI on UKRI VPP-WARD (EP/Y005376/1) and EU TESTBED2 (grant 872172)",
             "Leads Northumbria’s work on the UKRI SAT-Guard project on satellite-aided grid resilience",
+            "PI of SustainAIRA6G (2024 to 2025), funded through the EPSRC Federated Telecoms Hub 6G Research Partnership Funds",
         ],
         "initials": "JJ",
     },
@@ -79,7 +80,7 @@ EXPERTISE_MATRIX = {
 TRACK_RECORD = [
     {"name": "VPP-WARD", "funder": "UKRI EPSRC", "id": "EP/Y005376/1", "topic": "AI for net zero with virtual power plants", "link": "Durham and Northumbria"},
     {"name": "TESTBED2", "funder": "EU Horizon 2020", "id": "872172", "topic": "ICT in power grids", "link": "Durham and Northumbria"},
-    {"name": "SAT-Guard", "funder": "UKRI cross-council responsive mode", "id": "MR/Z50578X/1, 2025 to 2026", "topic": "Satellite-aided resilience of energy services under climate hazards", "link": "Durham and Northumbria"},
+    {"name": "SAT-Guard", "funder": "UKRI cross-council responsive mode", "id": "MR/Z50578X/1, 2025 to 2027", "topic": "Satellite-aided resilience of energy services under climate hazards", "link": "Durham and Northumbria"},
 ]
 
 JOINT_OUTPUTS = [
