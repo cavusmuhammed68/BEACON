@@ -660,6 +660,34 @@ html.zoom-open, html.zoom-open body { overflow: hidden !important; }
 .page-walkthrough .story-stage { border-color: var(--night-line); }
 @media (max-width: 760px) { .story-panel { grid-template-columns: minmax(0, 1fr); } .story-steps { min-height: 0; } }
 
+/* Reviewer-driven additions: hypotheses, evidence, data tiers, risk ratings, impact plan */
+.hyp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.hyp-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-m); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
+.hyp-card h3 { margin: 0; }
+.hyp-card p { margin: 0; }
+.hyp-code { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-head); font-weight: 700; font-size: 1.4rem; color: var(--signal); }
+.hyp-code .wp-tag { margin: 0; font-size: 0.8rem; }
+.hyp-test { margin-top: auto !important; padding-top: var(--space-3); border-top: 1px dashed var(--line); color: var(--ink-2); font-size: 0.95rem; }
+.evidence-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); margin: var(--space-4) 0 var(--space-5); }
+.evidence-stats div { border-inline-start: 3px solid var(--amber); padding-inline-start: var(--space-3); }
+.evidence-stats dt { color: #C9D3E2; font-size: 0.9rem; }
+.evidence-stats dd { margin: 0.2rem 0 0; font-family: var(--font-head); font-weight: 700; font-size: clamp(1.6rem, 2.6vw, 2.4rem); color: var(--amber); font-variant-numeric: tabular-nums; }
+.section-night .evidence-table th { background: #1B2B44; color: #fff; }
+.section-night .evidence-table td { color: #D2DBE8; border-bottom-color: var(--night-line); }
+.small-print.on-dark, .small-print.on-dark a { color: #9FB0C8; }
+.tier-list { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); counter-reset: tier; }
+.tier-list li { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--wp23); border-radius: var(--radius-m); padding: var(--space-4) var(--space-5); }
+.tier-list li:nth-child(2) { border-top-color: var(--wp1); } .tier-list li:nth-child(3) { border-top-color: var(--wp4); }
+.tier-list h3 { margin: 0.3rem 0 0.4rem; }
+.tier-list p { margin: 0; }
+.tier-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.rate-chip { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
+.rate-low { background: #E3F1E6; color: #1F5A2E; } .rate-medium { background: #FFF1CC; color: #7A5600; } .rate-high { background: #FBE1E4; color: #8E1022; }
+.impact-timeline { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); position: relative; }
+.impact-timeline li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-m); padding: var(--space-4); }
+.impact-when { display: inline-block; font-family: var(--font-head); font-weight: 700; color: var(--ink); background: var(--amber); padding: 0.1rem 0.6rem; border-radius: 999px; margin-bottom: 0.5rem; }
+.impact-timeline p { margin: 0; font-size: 0.95rem; }
+
 /* Responsive */
 @media (max-width: 1080px) {
   .site-nav a { padding-inline: 0.5rem; }
@@ -680,7 +708,9 @@ html.zoom-open, html.zoom-open body { overflow: hidden !important; }
   .engagement { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .viz-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
   .viz-text { position: static; }
-  .fit-split, .award-grid, .fit-grid { grid-template-columns: minmax(0, 1fr); }
+  .fit-split, .award-grid, .fit-grid, .hyp-grid, .tier-list { grid-template-columns: minmax(0, 1fr); }
+  .evidence-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .impact-timeline { grid-template-columns: minmax(0, 1fr); }
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat:nth-child(3) { border-inline-start: 0; padding-inline-start: 0; }
   .real-grid { grid-template-columns: minmax(0, 1fr); }
