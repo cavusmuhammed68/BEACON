@@ -45,12 +45,47 @@
     <h2 id="risk-title" class="section-title">Risks and how we manage them</h2>
     <div class="table-scroll">
       <table class="plain-table">
-        <thead><tr><th scope="col">Risk</th><th scope="col">Mitigation</th></tr></thead>
-        <tbody>{% for risk, mitigation in risks %}<tr><th scope="row">{{ risk }}</th><td>{{ mitigation }}</td></tr>{% endfor %}</tbody>
+        <thead><tr><th scope="col">Risk</th><th scope="col">Likelihood</th><th scope="col">Impact</th><th scope="col">Mitigation</th></tr></thead>
+        <tbody>{% for risk, likelihood, impact, mitigation in risks %}<tr><th scope="row">{{ risk }}</th><td><span class="rate-chip rate-{{ likelihood|lower }}">{{ likelihood }}</span></td><td><span class="rate-chip rate-{{ impact|lower }}">{{ impact }}</span></td><td>{{ mitigation }}</td></tr>{% endfor %}</tbody>
       </table>
     </div>
     <h2 class="section-title">Data and ethics</h2>
     <p class="prose-lead narrow">{{ data_statement }}</p>
+  </div>
+</section>
+
+<section class="section section-tint" aria-labelledby="data-title">
+  <div class="wrap">
+    <p class="eyebrow">Feasibility</p>
+    <h2 id="data-title" class="section-title">How data comes in</h2>
+    <p class="prose-lead narrow">BEACON does not wait for operator data to start. It begins on open data already in hand and gains precision as partners join.</p>
+    <ol class="tier-list">
+      {% for t in data_tiers %}<li><span class="tier-label">{{ t.tier }}</span><h3>{{ t.title }}</h3><p>{{ t.text }}</p></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="resources-title">
+  <div class="wrap">
+    <p class="eyebrow">Resources</p>
+    <h2 id="resources-title" class="section-title">People and resources</h2>
+    <div class="table-scroll">
+      <table class="plain-table">
+        <thead><tr><th scope="col">Resource</th><th scope="col">Duration</th><th scope="col">Role in the programme</th></tr></thead>
+        <tbody>{% for name, duration, role in resources %}<tr><th scope="row">{{ name }}</th><td>{{ duration }}</td><td>{{ role }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    <p class="small-print">Costs are being finalised with the research offices of both universities.</p>
+  </div>
+</section>
+
+<section class="section section-tint" aria-labelledby="impact-title">
+  <div class="wrap">
+    <p class="eyebrow">Impact</p>
+    <h2 id="impact-title" class="section-title">Engagement and impact plan</h2>
+    <ol class="impact-timeline">
+      {% for when, what in impact_plan %}<li><span class="impact-when">{{ when }}</span><p>{{ what }}</p></li>{% endfor %}
+    </ol>
   </div>
 </section>
 {% endblock %}

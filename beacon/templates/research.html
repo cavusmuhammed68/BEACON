@@ -28,7 +28,7 @@
 <section class="section section-tint" aria-labelledby="gap-title">
   <div class="wrap">
     <h2 id="gap-title" class="section-title">Where the gap is</h2>
-    <p class="prose-lead narrow">Each strand of BEACON has precedents. None of them combines a tail-risk measure of emergency access across operators with correlated grid-outage risk, network-wide co-planning and certified control.</p>
+    <p class="prose-lead narrow">Each strand of BEACON has precedents. To our knowledge, from a structured search, none of them combines a tail-risk measure of emergency access across operators with correlated grid-outage risk, network-wide co-planning and certified control.</p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Gap analysis table, scrolls sideways on small screens">
       <table class="matrix">
         <caption class="visually-hidden">Prior work compared with BEACON on seven capabilities</caption>
@@ -72,6 +72,49 @@
     <ol class="objectives">
       {% for code, text in objectives %}<li><span class="obj-code">{{ code }}</span><span>{{ text }}</span></li>{% endfor %}
     </ol>
+  </div>
+</section>
+
+<section class="section section-tint" aria-labelledby="hyp-title">
+  <div class="wrap">
+    <p class="eyebrow">Hypotheses</p>
+    <h2 id="hyp-title" class="section-title">What BEACON will test, and how we will know</h2>
+    <div class="hyp-grid">
+      {% for h in hypotheses %}
+      <article class="hyp-card"><p class="hyp-code"><span class="wp-tag wp-{{ h.wp|lower }}">{{ h.wp }}</span>{{ h.code }}</p><h3>{{ h.title }}</h3><p>{{ h.text }}</p><p class="hyp-test">{{ h.test }}</p></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if evidence %}
+<section class="section section-night" aria-labelledby="evidence-title">
+  <div class="wrap">
+    <p class="eyebrow eyebrow-on-dark">Preliminary evidence</p>
+    <h2 id="evidence-title" class="section-title">Real power cuts already outlast most mast batteries</h2>
+    <dl class="evidence-stats">
+      <div><dt>Customer interruptions analysed</dt><dd>{{ '{:,}'.format(evidence.total) }}</dd></div>
+      <div><dt>Longer than 1 hour</dt><dd>{{ (100 * evidence.over1)|round(1) }}%</dd></div>
+      <div><dt>Longer than 6 hours</dt><dd>{{ (100 * evidence.over6)|round(1) }}%</dd></div>
+      <div><dt>Longer than 24 hours</dt><dd>{{ (100 * evidence.over24)|round(1) }}%</dd></div>
+    </dl>
+    <p class="prose-lead on-dark narrow">About 80% of UK mast sites hold less than one hour of battery backup {{ cite(1) }}. If a mast loses power for as long as the customers around it, more than a third of real interruptions would outlast that backup. Testing this assumption with mast-feeder data is the first task of WP1.</p>
+    <div class="table-scroll">
+      <table class="data-table evidence-table">
+        <thead><tr><th scope="col">Network operator archive</th><th scope="col">Period</th><th scope="col">Customer interruptions</th><th scope="col">Median</th><th scope="col">One in ten longer than</th><th scope="col">Longer than 1 h</th></tr></thead>
+        <tbody>{% for r in evidence.rows %}<tr><td>{{ r.dno }}</td><td>{{ r.period[0][:4] }} to {{ r.period[1][:4] }}</td><td>{{ '{:,}'.format(r.customers) }}</td><td>{{ r.median }} h</td><td>{{ r.p90 }} h</td><td>{{ (100 * r.over1)|round(1) }}%</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    <p class="small-print on-dark">Open data from UK Power Networks and SP Electricity North West, CC BY 4.0; weighted by customers. <a href="{{ url_for('pages.real_data') }}">See the archives</a>.</p>
+  </div>
+</section>
+{% endif %}
+
+<section class="section" aria-labelledby="rel-title">
+  <div class="wrap reading">
+    <h2 id="rel-title" class="section-title">How BEACON relates to the team's existing awards</h2>
+    <p class="prose-lead">{{ relationship }}</p>
+    <p><a href="{{ url_for('pages.landscape') }}">See the funding landscape</a>.</p>
   </div>
 </section>
 
